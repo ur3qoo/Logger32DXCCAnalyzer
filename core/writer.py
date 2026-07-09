@@ -1,0 +1,2 @@
+class AdifWriter:
+    pass

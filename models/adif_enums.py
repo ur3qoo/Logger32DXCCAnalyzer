@@ -1,0 +1,49 @@
+from enum import StrEnum
+
+
+class AdifFieldName(StrEnum):
+
+    CALL = "CALL"
+    BAND = "BAND"
+    MODE = "MODE"
+    SUBMODE = "SUBMODE"
+
+    DXCC = "DXCC"
+
+    FREQ = "FREQ"
+
+    QSO_DATE = "QSO_DATE"
+
+    TIME_ON = "TIME_ON"
+
+    TIME_OFF = "TIME_OFF"
+
+    RST_SENT = "RST_SENT"
+
+    RST_RCVD = "RST_RCVD"
+
+    COUNTRY = "COUNTRY"
+
+    CONT = "CONT"
+
+    CQZ = "CQZ"
+
+    ITUZ = "ITUZ"
+
+    OPERATOR = "OPERATOR"
+
+    STATION_CALLSIGN = "STATION_CALLSIGN"
+
+    GRIDSQUARE = "GRIDSQUARE"
+
+    LOTW_QSL_RCVD = "LOTW_QSL_RCVD"
+
+    LOTW_QSL_SENT = "LOTW_QSL_SENT"
+
+    EQSL_QSL_RCVD = "EQSL_QSL_RCVD"
+
+    EQSL_QSL_SENT = "EQSL_QSL_SENT"
+
+    QSL_RCVD = "QSL_RCVD"
+
+    QSL_SENT = "QSL_SENT"

@@ -1,0 +1,2 @@
+class AdifValidator:
+    pass
