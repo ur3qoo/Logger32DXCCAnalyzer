@@ -13,19 +13,8 @@ License:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum, auto
 
-
-class TokenType(Enum):
-    """
-    Types of tokens returned by the tokenizer.
-    """
-
-    FIELD = auto()
-    EOH = auto()
-    EOR = auto()
-    EOF = auto()
-    ERROR = auto()
+from core.token_type import TokenType
 
 
 @dataclass(slots=True, frozen=True)
@@ -35,7 +24,7 @@ class Token:
 
     Parameters
     ----------
-    token_type : TokenType
+    type : TokenType
         Token type.
 
     name : str | None
@@ -47,8 +36,8 @@ class Token:
     length : int
         Value length.
 
-    datatype : str | None
-        ADIF datatype.
+    data_type : str | None
+        ADIF data_type.
 
     line : int
         Source line.
@@ -57,15 +46,15 @@ class Token:
         Source column.
     """
 
-    token_type: TokenType
+    type: TokenType
 
     name: str | None = None
 
     value: str | None = None
 
-    length: int = 0
+    length: int | None = None
 
-    datatype: str | None = None
+    data_type: str | None = None
 
     line: int = 0
 
@@ -73,56 +62,41 @@ class Token:
 
     @property
     def is_field(self) -> bool:
-        return self.token_type is TokenType.FIELD
+        return self.type is TokenType.FIELD
 
     @property
     def is_eoh(self) -> bool:
-        return self.token_type is TokenType.EOH
+        return self.type is TokenType.EOH
 
     @property
     def is_eor(self) -> bool:
-        return self.token_type is TokenType.EOR
+        return self.type is TokenType.EOR
 
     @property
     def is_eof(self) -> bool:
-        return self.token_type is TokenType.EOF
-
-    @property
-    def is_error(self) -> bool:
-        return self.token_type is TokenType.ERROR
+        return self.type is TokenType.EOF
 
     def __len__(self) -> int:
-        return self.length
-
-    def __bool__(self) -> bool:
-        return self.token_type is not TokenType.ERROR
+        return self.length or 0
 
     def __str__(self) -> str:
 
-        if self.token_type is TokenType.FIELD:
+        if self.type is TokenType.FIELD:
 
-            datatype = (
-                f":{self.datatype}"
-                if self.datatype
-                else ""
-            )
+            data_type = f":{self.data_type}" if self.data_type else ""
 
-            return (
-                f"<{self.name}:{self.length}"
-                f"{datatype}>{self.value}"
-            )
-
-        return self.token_type.name
+            return f"<{self.name}:{self.length}" f"{data_type}>{self.value}"
+        return self.type.value
 
     def __repr__(self) -> str:
 
         return (
             f"Token("
-            f"type={self.token_type.name}, "
+            f"type={self.type.name}, "
             f"name={self.name!r}, "
             f"value={self.value!r}, "
             f"length={self.length}, "
-            f"datatype={self.datatype!r}, "
+            f"data_type={self.data_type!r}, "
             f"line={self.line}, "
             f"column={self.column})"
         )

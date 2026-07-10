@@ -1,4 +1,6 @@
 """
+tests/unit/test_scanner.py
+
 Unit tests for Scanner.
 """
 
@@ -7,7 +9,7 @@ from pathlib import Path
 from core.scanner import Scanner
 
 
-def test_open_and_close(tmp_path):
+def test_open_and_close(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -24,7 +26,7 @@ def test_open_and_close(tmp_path):
     assert scanner.file is None
 
 
-def test_next_char(tmp_path):
+def test_next_char(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -41,7 +43,7 @@ def test_next_char(tmp_path):
         assert scanner.next_char() == ""
 
 
-def test_peek(tmp_path):
+def test_peek(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -58,7 +60,7 @@ def test_peek(tmp_path):
         assert scanner.peek() == "B"
 
 
-def test_empty_file(tmp_path):
+def test_empty_file(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -71,7 +73,7 @@ def test_empty_file(tmp_path):
         assert scanner.peek() == ""
 
 
-def test_location(tmp_path):
+def test_location(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
     sample.write_text("A\nB", encoding="utf-8")
@@ -90,7 +92,7 @@ def test_location(tmp_path):
         assert scanner.location == (2, 1)
 
 
-def test_unicode(tmp_path):
+def test_unicode(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -103,7 +105,7 @@ def test_unicode(tmp_path):
         assert scanner.peek() == "р"
 
 
-def test_large_buffer(tmp_path):
+def test_large_buffer(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 
@@ -122,7 +124,7 @@ def test_large_buffer(tmp_path):
     assert count == 100000
 
 
-def test_context_manager(tmp_path):
+def test_context_manager(tmp_path: Path) -> None:
 
     sample = tmp_path / "sample.adi"
 

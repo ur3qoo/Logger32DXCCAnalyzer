@@ -31,6 +31,9 @@ class CharacterStream:
     def __init__(self, scanner: Scanner) -> None:
         self._scanner = scanner
 
+        if self._scanner.file is None:
+            self._scanner.open()
+
         self._lookahead: str | None = None
 
     # ------------------------------------------------------------------
@@ -184,53 +187,53 @@ class CharacterStream:
 
         # ------------------------------------------------------------------
 
-        def read_exact(self, length: int) -> str:
-            """
-            Read exactly 'length' characters.
+    def read_exact(self, length: int) -> str:
+        """
+        Read exactly 'length' characters.
 
-            Raises
-            ------
-            EOFError
-            If end of stream is reached before enough characters are read.
-            """
+        Raises
+        ------
+        EOFError
+        If end of stream is reached before enough characters are read.
+        """
 
-            chars: list[str] = []
+        chars: list[str] = []
 
-            for _ in range(length):
+        for _ in range(length):
 
-                ch = self.read_char()
+            ch = self.read_char()
 
-                if ch == "":
-                    raise EOFError(f"Unexpected end of stream at {self.location}")
+            if ch == "":
+                raise EOFError(f"Unexpected end of stream at {self.location}")
 
-                chars.append(ch)
+            chars.append(ch)
 
-            return "".join(chars)
+        return "".join(chars)
 
-        # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
-        def read_until_any(self, stops: set[str]) -> str:
-            """
-            Read until any character from 'stops' is encountered.
+    def read_until_any(self, stops: set[str]) -> str:
+        """
+        Read until any character from 'stops' is encountered.
 
-            Stop character is not consumed.
-            """
+        Stop character is not consumed.
+        """
 
-            chars: list[str] = []
+        chars: list[str] = []
 
-            while True:
+        while True:
 
-                ch = self.peek()
+            ch = self.peek()
 
-                if ch == "":
-                    break
+            if ch == "":
+                break
 
-                if ch in stops:
-                    break
+            if ch in stops:
+                break
 
-                chars.append(self.read_char())
+            chars.append(self.read_char())
 
-            return "".join(chars)
+        return "".join(chars)
 
     # ------------------------------------------------------------------
 

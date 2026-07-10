@@ -1,7 +1,9 @@
 """
 models/adif_record.py
 
-Represents a complete ADIF record (QSO).
+ADIF record model.
+
+Represents one QSO record from an ADIF file.
 
 Author:
     Logger32 DXCC Analyzer
@@ -12,90 +14,66 @@ License:
 
 from __future__ import annotations
 
-from collections import OrderedDict
-from collections.abc import Iterator
-from copy import deepcopy
+from collections.abc import (
+    ItemsView,
+    Iterator,
+    KeysView,
+    ValuesView,
+)
+from dataclasses import dataclass, field
 
-from .adif_field import AdifField
 
-
+@dataclass(slots=True)
 class AdifRecord:
     """
     Represents one ADIF record.
 
-    Stores all ADIF fields preserving
-    their original order.
+    Stores all ADIF fields in a case-insensitive dictionary.
     """
 
-    def __init__(self) -> None:
+    fields: dict[str, str] = field(default_factory=dict)
 
-        self.fields: OrderedDict[str, AdifField] = OrderedDict()
+    # ------------------------------------------------------------------
 
-    # -------------------------------------------------------
-    # Basic methods
-    # -------------------------------------------------------
-
-    def add(self, field: AdifField) -> None:
+    def set(self, name: str, value: str) -> None:
         """
-        Add ADIF field.
-
-        Parameters
-        ----------
-        field : AdifField
+        Set field value.
         """
 
-        self.fields[field.name] = field
+        self.fields[name.upper()] = value
 
-    def set(
-        self,
-        name: str,
-        value: str,
-        datatype: str | None = None
-    ) -> None:
-        """
-        Create or update field.
-        """
-
-        field = AdifField(
-            name=name,
-            value=value,
-            datatype=datatype,
-        )
-
-        self.fields[field.name] = field
+    # ------------------------------------------------------------------
 
     def get(
         self,
         name: str,
-        default: str | None = None
+        default: str | None = None,
     ) -> str | None:
         """
-        Return field value.
+        Get field value.
         """
 
-        field = self.fields.get(name.upper())
+        return self.fields.get(name.upper(), default)
 
-        if field is None:
-            return default
+    # ------------------------------------------------------------------
 
-        return field.value
-
-    def get_field(
-        self,
-        name: str
-    ) -> AdifField | None:
+    def contains(self, name: str) -> bool:
         """
-        Return AdifField object.
+        Check whether a field exists.
         """
 
-        return self.fields.get(name.upper())
+        return name.upper() in self.fields
+
+    # ------------------------------------------------------------------
 
     def remove(self, name: str) -> None:
         """
-        Remove field.
+        Remove field if it exists.
         """
 
         self.fields.pop(name.upper(), None)
+
+    # ------------------------------------------------------------------
 
     def clear(self) -> None:
         """
@@ -104,144 +82,111 @@ class AdifRecord:
 
         self.fields.clear()
 
-    def has(self, name: str) -> bool:
+    # ------------------------------------------------------------------
+
+    def update(self, values: dict[str, str]) -> None:
         """
-        Check field exists.
-        """
-
-        return name.upper() in self.fields
-
-    # -------------------------------------------------------
-    # Properties
-    # -------------------------------------------------------
-
-    @property
-    def call(self) -> str | None:
-        return self.get("CALL")
-
-    @property
-    def band(self) -> str | None:
-        return self.get("BAND")
-
-    @property
-    def mode(self) -> str | None:
-        return self.get("MODE")
-
-    @property
-    def dxcc(self) -> str | None:
-        return self.get("DXCC")
-
-    @property
-    def date(self) -> str | None:
-        return self.get("QSO_DATE")
-
-    @property
-    def time(self) -> str | None:
-        return self.get("TIME_ON")
-
-    @property
-    def freq(self) -> str | None:
-        return self.get("FREQ")
-
-    # -------------------------------------------------------
-    # Export
-    # -------------------------------------------------------
-
-    def to_adif(self) -> str:
-        """
-        Convert record to ADIF.
+        Update multiple fields.
         """
 
-        return "".join(
-            field.to_adif()
-            for field in self.fields.values()
-        )
+        for key, value in values.items():
+            self.set(key, value)
 
-    def to_dict(self) -> dict[str, str]:
+    # ------------------------------------------------------------------
+
+    def keys(self) -> KeysView[str]:
         """
-        Convert to dictionary.
+        Return field names.
         """
+        return self.fields.keys()
 
-        return {
-            name: field.value
-            for name, field in self.fields.items()
-        }
+    # ------------------------------------------------------------------
 
-    @classmethod
-    def from_dict(
-        cls,
-        values: dict[str, str]
-    ) -> AdifRecord:
+    def values(self) -> ValuesView[str]:
         """
-        Create record from dictionary.
+        Return field values.
         """
+        return self.fields.values()
 
-        record = cls()
+    # ------------------------------------------------------------------
 
-        for name, value in values.items():
+    def items(self) -> ItemsView[str, str]:
+        """
+        Return field items.
+        """
+        return self.fields.items()
 
-            record.set(name, value)
-
-        return record
-
-    # -------------------------------------------------------
-    # Copy
-    # -------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def copy(self) -> AdifRecord:
         """
-        Deep copy.
+        Return a copy of the record.
         """
 
-        new_record = AdifRecord()
+        record = AdifRecord()
 
-        new_record.fields = deepcopy(self.fields)
+        record.fields = self.fields.copy()
 
-        return new_record
+        return record
 
-    # -------------------------------------------------------
-    # Magic methods
-    # -------------------------------------------------------
+    # ------------------------------------------------------------------
 
-    def __contains__(self, item: str) -> bool:
+    def __getitem__(self, name: str) -> str:
+        return self.fields[name.upper()]
 
-        return item.upper() in self.fields
+    # ------------------------------------------------------------------
 
-    def __getitem__(
-        self,
-        item: str
-    ) -> str | None:
+    def __setitem__(self, name: str, value: str) -> None:
+        self.fields[name.upper()] = value
 
-        return self.get(item)
+    # ------------------------------------------------------------------
 
-    def __setitem__(
-        self,
-        key: str,
-        value: str
-    ) -> None:
+    def __contains__(self, name: object) -> bool:
+        if not isinstance(name, str):
+            return False
 
-        self.set(key, value)
+        return name.upper() in self.fields
+
+    # ------------------------------------------------------------------
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.fields)
+
+    # ------------------------------------------------------------------
 
     def __len__(self) -> int:
-
         return len(self.fields)
 
-    def __iter__(self) -> Iterator[AdifField]:
+    # ------------------------------------------------------------------
 
-        return iter(self.fields.values())
+    def __bool__(self) -> bool:
+        return bool(self.fields)
+
+    # ------------------------------------------------------------------
 
     def __repr__(self) -> str:
+        return f"AdifRecord(" f"{self.fields!r}" f")"
 
-        call = self.call or "UNKNOWN"
+    # ------------------------------------------------------------------
 
-        return f"AdifRecord(CALL='{call}', fields={len(self.fields)})"
+    def to_adif(self) -> str:
+        """
+        Convert record to ADIF representation.
 
-    def __str__(self) -> str:
+        Returns
+        -------
+        str
+            ADIF record terminated by <EOR>.
+        """
 
-        lines = []
+        parts: list[str] = []
 
-        for field in self.fields.values():
+        for name, value in self.items():
 
-            lines.append(str(field))
+            text = str(value)
 
-        return "\n".join(lines)
+            parts.append(f"<{name}:{len(text)}>{text}")
+
+        parts.append("<EOR>")
+
+        return "".join(parts)

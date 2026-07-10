@@ -1,11 +1,7 @@
-from models.token import Token, TokenType
+from models.token import Token
+from core.token_type import TokenType
 
-token = Token(
-    TokenType.FIELD,
-    "CALL",
-    "UR9QQ",
-    5
-)
+token = Token(TokenType.FIELD, "CALL", "UR9QQ", 5)
 
 print(token)
 

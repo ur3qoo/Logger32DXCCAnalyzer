@@ -38,9 +38,9 @@ DEFAULT_ENCODING = "utf-8"
 
 DEFAULT_NEWLINE = "\n"
 
-DEFAULT_BUFFER_SIZE = 64 * 1024        # 64 KB
+DEFAULT_BUFFER_SIZE = 64 * 1024  # 64 KB
 
-DEFAULT_CHUNK_SIZE = 1024 * 1024       # 1 MB
+DEFAULT_CHUNK_SIZE = 1024 * 1024  # 1 MB
 
 ###############################################################################
 # Parser
@@ -76,7 +76,7 @@ MAX_LENGTH_DIGITS = 12
 # Duplicate Detection
 ###############################################################################
 
-DEFAULT_DUPLICATE_INTERVAL = 4      # minutes
+DEFAULT_DUPLICATE_INTERVAL = 4  # minutes
 
 ###############################################################################
 # SQLite
@@ -118,12 +118,7 @@ LOG_DIRECTORY = "logs"
 
 LOG_FILE = "application.log"
 
-LOG_FORMAT = (
-    "%(asctime)s | "
-    "%(levelname)s | "
-    "%(name)s | "
-    "%(message)s"
-)
+LOG_FORMAT = "%(asctime)s | " "%(levelname)s | " "%(name)s | " "%(message)s"
 
 ###############################################################################
 # Performance

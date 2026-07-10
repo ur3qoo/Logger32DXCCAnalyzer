@@ -85,10 +85,7 @@ class AdifField:
         str
         """
         if self.datatype:
-            return (
-                f"<{self.name}:{self.length}:{self.datatype}>"
-                f"{self.value}"
-            )
+            return f"<{self.name}:{self.length}:{self.datatype}>" f"{self.value}"
 
         return f"<{self.name}:{self.length}>{self.value}"
 

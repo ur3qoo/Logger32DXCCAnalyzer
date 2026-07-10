@@ -2,11 +2,16 @@
 Unit tests for CharacterStream.
 """
 
+from pathlib import Path
+
 from core.character_stream import CharacterStream
 from core.scanner import Scanner
 
 
-def create_stream(tmp_path, text: str) -> CharacterStream:
+def create_stream(
+    tmp_path: Path,
+    text: str,
+) -> CharacterStream:
     """
     Create CharacterStream from temporary file.
     """
@@ -20,7 +25,7 @@ def create_stream(tmp_path, text: str) -> CharacterStream:
     return CharacterStream(scanner)
 
 
-def test_peek(tmp_path):
+def test_peek(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "ABC")
 
@@ -29,7 +34,7 @@ def test_peek(tmp_path):
     assert stream.read_char() == "A"
 
 
-def test_next(tmp_path):
+def test_next(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "ABC")
 
@@ -39,7 +44,7 @@ def test_next(tmp_path):
     assert stream.read_char() == ""
 
 
-def test_match_success(tmp_path):
+def test_match_success(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "<CALL>")
 
@@ -48,7 +53,7 @@ def test_match_success(tmp_path):
     assert stream.read_char() == "C"
 
 
-def test_match_fail(tmp_path):
+def test_match_fail(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "<CALL>")
 
@@ -57,7 +62,7 @@ def test_match_fail(tmp_path):
     assert stream.read_char() == "<"
 
 
-def test_expect_success(tmp_path):
+def test_expect_success(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "<CALL>")
 
@@ -66,22 +71,17 @@ def test_expect_success(tmp_path):
     assert stream.read_char() == "C"
 
 
-def test_expect_fail(tmp_path):
+def test_expect_fail(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "<CALL>")
 
-    try:
+    import pytest
 
+    with pytest.raises(ValueError):
         stream.expect(">")
 
-        assert False
 
-    except ValueError:
-
-        assert True
-
-
-def test_read_until(tmp_path):
+def test_read_until(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "CALL:5>UR9QQ")
 
@@ -90,39 +90,34 @@ def test_read_until(tmp_path):
     assert stream.peek() == ">"
 
 
-def test_read_while(tmp_path):
+def test_read_while(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "CALL123:")
 
-    text = stream.read_while(
-        lambda ch: ch.isalpha()
-    )
+    text = stream.read_while(lambda ch: ch.isalpha())
 
     assert text == "CALL"
 
     assert stream.peek() == "1"
 
 
-def test_skip_whitespace(tmp_path):
+def test_skip_whitespace(tmp_path: Path) -> None:
 
-    stream = create_stream(
-        tmp_path,
-        "   \n\tCALL"
-    )
+    stream = create_stream(tmp_path, "   \n\tCALL")
 
     stream.skip_whitespace()
 
     assert stream.peek() == "C"
 
 
-def test_eof(tmp_path):
+def test_eof(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "")
 
     assert stream.eof is True
 
 
-def test_iterator(tmp_path):
+def test_iterator(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "ABC")
 
@@ -131,7 +126,7 @@ def test_iterator(tmp_path):
     assert result == "ABC"
 
 
-def test_location(tmp_path):
+def test_location(tmp_path: Path) -> None:
 
     stream = create_stream(tmp_path, "A\nB")
 

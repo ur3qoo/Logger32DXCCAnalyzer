@@ -174,9 +174,7 @@ class AdifHeader:
     def __repr__(self) -> str:
 
         return (
-            f"AdifHeader("
-            f"fields={len(self.fields)}, "
-            f"program={self.program!r})"
+            f"AdifHeader(" f"fields={len(self.fields)}, " f"program={self.program!r})"
         )
 
     def __str__(self) -> str:
