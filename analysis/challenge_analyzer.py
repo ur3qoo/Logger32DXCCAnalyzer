@@ -52,6 +52,7 @@ class ChallengeAnalyzer:
         """
 
         return self._bands
+
     # ------------------------------------------------------------------
 
     def statistics(self) -> dict[str, ChallengeInfo]:
