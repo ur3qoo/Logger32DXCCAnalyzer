@@ -11,6 +11,7 @@ Compatible with Python 3.11+
 
 from __future__ import annotations
 
+from os import PathLike
 from pathlib import Path
 from typing import TextIO
 
@@ -35,7 +36,7 @@ class Scanner:
 
     def __init__(
         self,
-        filename: str | Path,
+        filename: str | PathLike[str],
         encoding: str = "utf-8",
         buffer_size: int = DEFAULT_BUFFER_SIZE,
     ) -> None:
