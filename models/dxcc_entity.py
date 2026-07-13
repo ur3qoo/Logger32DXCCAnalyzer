@@ -72,30 +72,45 @@ class DXCCEntity:
 
     # -------------------------------------------------------------
 
-    def add_call(self, call: str) -> None:
+    def add_call(
+        self,
+        call: str,
+    ) -> None:
         """
-        Register worked callsign.
+        Add one worked callsign.
         """
 
-        self.calls.add(call)
+        self.calls.add(
+            call.strip().upper(),
+        )
 
     # -------------------------------------------------------------
 
-    def add_band(self, band: str) -> None:
+    def add_band(
+        self,
+        band: str,
+    ) -> None:
         """
-        Register worked band.
+        Add one worked band.
         """
 
-        self.bands.add(band)
+        self.bands.add(
+            band.strip().upper(),
+        )
 
     # -------------------------------------------------------------
 
-    def add_mode(self, mode: str) -> None:
+    def add_mode(
+        self,
+        mode: str,
+    ) -> None:
         """
-        Register worked mode.
+        Add one worked mode.
         """
 
-        self.modes.add(mode)
+        self.modes.add(
+            mode.strip().upper(),
+        )
 
     # ------------------------------------------------------------------
 
@@ -172,6 +187,7 @@ class DXCCEntity:
 
         return {item.band for item in self._band_modes if item.mode == mode}
 
+
     # -------------------------------------------------------------
 
     def increment_qso(self) -> None:
@@ -183,15 +199,24 @@ class DXCCEntity:
 
     # -------------------------------------------------------------
 
-    def clear_confirmations(self) -> None:
+    def clear(self) -> None:
         """
         Clear all confirmations.
         """
 
+        self.calls.clear()
+        self.bands.clear()
+        self.modes.clear()
+        self._band_modes.clear()
+
+        self.qso_count = 0
+
         self.lotw_confirmed = False
         self.eqsl_confirmed = False
         self.paper_confirmed = False
-        self._band_modes.clear()
+
+        self.first_qso = None
+        self.last_qso = None
 
     # -------------------------------------------------------------
 

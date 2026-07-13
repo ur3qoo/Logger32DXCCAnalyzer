@@ -6,7 +6,6 @@ Unit tests for DXCCEntity.
 
 from models.dxcc_entity import DXCCEntity
 
-
 # ---------------------------------------------------------------------
 
 
@@ -124,7 +123,9 @@ def test_confirmed() -> None:
 
     assert not entity.confirmed
 
-    entity.confirmed = True
+    entity.lotw_confirmed = True
+    entity.eqsl_confirmed = True
+    entity.paper_confirmed = True
 
     assert entity.confirmed
 
