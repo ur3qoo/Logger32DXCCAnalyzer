@@ -171,6 +171,295 @@ def test_missing() -> None:
         ),
     ]
 
+# ---------------------------------------------------------------------
+
+
+def test_bands() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode(
+            "20M",
+            "CW",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "40M",
+            "SSB",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "20M",
+            "FT8",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    assert matrix.bands() == [
+        "20M",
+        "40M",
+    ]
+
+    # ---------------------------------------------------------------------
+
+def test_modes() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode(
+            "20M",
+            "CW",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "40M",
+            "SSB",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "15M",
+            "FT8",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "20M",
+            "CW",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    assert matrix.modes() == [
+        "CW",
+        "FT8",
+        "SSB",
+    ]
+
+# ---------------------------------------------------------------------
+
+
+def test_worked_count() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(worked=True),
+    )
+
+    matrix.add(
+        BandMode("40M", "SSB"),
+        MatrixCell(worked=True),
+    )
+
+    matrix.add(
+        BandMode("15M", "FT8"),
+        MatrixCell(),
+    )
+
+    assert matrix.worked_count() == 2
+
+# ---------------------------------------------------------------------
+
+
+def test_confirmed_count() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(
+            worked=True,
+            confirmed=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode("40M", "SSB"),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    assert matrix.confirmed_count() == 1
+
+# ---------------------------------------------------------------------
+
+
+def test_missing_count() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode("40M", "SSB"),
+        MatrixCell(
+            worked=True,
+            confirmed=True,
+        ),
+    )
+
+    assert matrix.missing_count() == 1
+
+# ---------------------------------------------------------------------
+
+
+def test_summary() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode(
+            "20M",
+            "CW",
+        ),
+        MatrixCell(
+            worked=True,
+            confirmed=True,
+        ),
+    )
+
+    matrix.add(
+        BandMode(
+            "40M",
+            "SSB",
+        ),
+        MatrixCell(
+            worked=True,
+        ),
+    )
+
+    summary = matrix.summary()
+
+    assert summary.worked == 2
+    assert summary.confirmed == 1
+    assert summary.missing == 1
+    assert summary.bands == 2
+    assert summary.modes == 2
+
+# ---------------------------------------------------------------------
+
+
+def test_has_band() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(worked=True),
+    )
+
+    assert matrix.has_band("20M")
+    assert not matrix.has_band("80M")
+
+
+# ---------------------------------------------------------------------
+
+
+def test_has_mode() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(worked=True),
+    )
+
+    assert matrix.has_mode("CW")
+    assert not matrix.has_mode("FT8")
+
+
+# ---------------------------------------------------------------------
+
+
+def test_cell_count() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(worked=True),
+    )
+
+    matrix.add(
+        BandMode("40M", "SSB"),
+        MatrixCell(worked=True),
+    )
+
+    assert matrix.cell_count() == 2
+
+
+# ---------------------------------------------------------------------
+
+
+def test_is_empty() -> None:
+
+    matrix = MatrixAnalyzer(
+        DXCCAnalyzer(),
+    )
+
+    assert matrix.is_empty()
+
+    matrix.add(
+        BandMode("20M", "CW"),
+        MatrixCell(worked=True),
+    )
+
+    assert not matrix.is_empty()
 
 # ---------------------------------------------------------------------
 

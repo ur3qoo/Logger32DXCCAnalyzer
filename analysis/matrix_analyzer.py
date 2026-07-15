@@ -15,7 +15,7 @@ from __future__ import annotations
 from analysis.dxcc_analyzer import DXCCAnalyzer
 from models.band_mode import BandMode
 from models.matrix_cell import MatrixCell
-
+from models.matrix_summary import MatrixSummary
 
 class MatrixAnalyzer:
     """
@@ -72,14 +72,13 @@ class MatrixAnalyzer:
 
         return dict(self._matrix)
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def add(
         self,
         band_mode: BandMode,
         cell: MatrixCell,
     ) -> None:
-
         """
         Add one matrix cell.
         """
@@ -104,7 +103,7 @@ class MatrixAnalyzer:
             )
         )
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def worked(self) -> list[BandMode]:
         """
@@ -112,12 +111,10 @@ class MatrixAnalyzer:
         """
 
         return sorted(
-            band_mode
-            for band_mode, cell in self._matrix.items()
-            if cell.worked
+            band_mode for band_mode, cell in self._matrix.items() if cell.worked
         )
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def missing(self) -> list[BandMode]:
         """
@@ -125,12 +122,10 @@ class MatrixAnalyzer:
         """
 
         return sorted(
-            band_mode
-            for band_mode, cell in self._matrix.items()
-            if cell.missing
+            band_mode for band_mode, cell in self._matrix.items() if cell.missing
         )
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def build(self) -> None:
         """
@@ -156,6 +151,119 @@ class MatrixAnalyzer:
 
                 self._matrix[band_mode] = cell
 
+    # ------------------------------------------------------------------
+
+    def bands(self) -> list[str]:
+        """
+        Return all bands present in the matrix.
+        """
+
+        return sorted({band_mode.band for band_mode in self._matrix})
+
+    # ------------------------------------------------------------------
+
+    def modes(self) -> list[str]:
+        """
+        Return all modes present in the matrix.
+        """
+
+        return sorted({band_mode.mode for band_mode in self._matrix})
+
+# ------------------------------------------------------------------
+
+    def has_band(
+        self,
+        band: str,
+    ) -> bool:
+        """
+        Return True if the band exists in the matrix.
+        """
+
+        return band.upper() in self.bands()
+
+# ------------------------------------------------------------------
+
+    def has_mode(
+        self,
+        mode: str,
+    ) -> bool:
+        """
+        Return True if the mode exists in the matrix.
+        """
+
+        return mode.upper() in self.modes()
+
+    # ------------------------------------------------------------------
+
+    def worked_count(self) -> int:
+        """
+        Return number of worked Band/Mode combinations.
+        """
+
+        return sum(
+            1
+            for cell in self._matrix.values()
+            if cell.worked
+        )
+    # ------------------------------------------------------------------
+
+    def confirmed_count(self) -> int:
+        """
+        Return number of confirmed Band/Mode combinations.
+        """
+
+        return sum(
+            1
+            for cell in self._matrix.values()
+            if cell.confirmed
+        )
+
+    # ------------------------------------------------------------------
+
+    def missing_count(self) -> int:
+        """
+        Return number of missing Band/Mode combinations.
+        """
+
+        return sum(
+            1
+            for cell in self._matrix.values()
+            if cell.missing
+        )
+
+# ------------------------------------------------------------------
+
+    def cell_count(self) -> int:
+        """
+        Return total number of matrix cells.
+        """
+
+        return len(self._matrix)
+
+# ------------------------------------------------------------------
+
+    def is_empty(self) -> bool:
+        """
+        Return True if the matrix is empty.
+        """
+
+        return not self._matrix
+
+# ------------------------------------------------------------------
+
+    def summary(self) -> MatrixSummary:
+        """
+        Return matrix summary.
+        """
+
+        return MatrixSummary(
+            worked=self.worked_count(),
+            confirmed=self.confirmed_count(),
+            missing=self.missing_count(),
+            bands=len(self.bands()),
+            modes=len(self.modes()),
+            cells=self.cell_count(),
+        )
 
     # ------------------------------------------------------------------
 
