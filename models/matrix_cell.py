@@ -76,6 +76,7 @@ class MatrixCell:
         """
 
         return self.worked
+
     @property
     def has_qsl(self) -> bool:
         """
@@ -83,7 +84,6 @@ class MatrixCell:
         """
 
         return self.lotw or self.eqsl or self.paper
-
 
     @property
     def needs_confirmation(self) -> bool:

@@ -17,6 +17,7 @@ from models.band_mode import BandMode
 from models.matrix_cell import MatrixCell
 from models.matrix_summary import MatrixSummary
 
+
 class MatrixAnalyzer:
     """
     Build DXCC Band/Mode matrix.
@@ -169,7 +170,7 @@ class MatrixAnalyzer:
 
         return sorted({band_mode.mode for band_mode in self._matrix})
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def has_band(
         self,
@@ -181,7 +182,7 @@ class MatrixAnalyzer:
 
         return band.upper() in self.bands()
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def has_mode(
         self,
@@ -200,11 +201,8 @@ class MatrixAnalyzer:
         Return number of worked Band/Mode combinations.
         """
 
-        return sum(
-            1
-            for cell in self._matrix.values()
-            if cell.worked
-        )
+        return sum(1 for cell in self._matrix.values() if cell.worked)
+
     # ------------------------------------------------------------------
 
     def confirmed_count(self) -> int:
@@ -212,11 +210,7 @@ class MatrixAnalyzer:
         Return number of confirmed Band/Mode combinations.
         """
 
-        return sum(
-            1
-            for cell in self._matrix.values()
-            if cell.confirmed
-        )
+        return sum(1 for cell in self._matrix.values() if cell.confirmed)
 
     # ------------------------------------------------------------------
 
@@ -225,13 +219,9 @@ class MatrixAnalyzer:
         Return number of missing Band/Mode combinations.
         """
 
-        return sum(
-            1
-            for cell in self._matrix.values()
-            if cell.missing
-        )
+        return sum(1 for cell in self._matrix.values() if cell.missing)
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def cell_count(self) -> int:
         """
@@ -240,7 +230,7 @@ class MatrixAnalyzer:
 
         return len(self._matrix)
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def is_empty(self) -> bool:
         """
@@ -249,7 +239,7 @@ class MatrixAnalyzer:
 
         return not self._matrix
 
-# ------------------------------------------------------------------
+    # ------------------------------------------------------------------
 
     def summary(self) -> MatrixSummary:
         """

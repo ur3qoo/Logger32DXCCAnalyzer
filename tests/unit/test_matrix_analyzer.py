@@ -74,10 +74,13 @@ def test_cell() -> None:
         cell,
     )
 
-    assert matrix.cell(
-        "20M",
-        "CW",
-    ) is cell
+    assert (
+        matrix.cell(
+            "20M",
+            "CW",
+        )
+        is cell
+    )
 
 
 # ---------------------------------------------------------------------
@@ -89,10 +92,13 @@ def test_unknown_cell() -> None:
         DXCCAnalyzer(),
     )
 
-    assert matrix.cell(
-        "40M",
-        "CW",
-    ) is None
+    assert (
+        matrix.cell(
+            "40M",
+            "CW",
+        )
+        is None
+    )
 
 
 # ---------------------------------------------------------------------
@@ -171,6 +177,7 @@ def test_missing() -> None:
         ),
     ]
 
+
 # ---------------------------------------------------------------------
 
 
@@ -216,6 +223,7 @@ def test_bands() -> None:
     ]
 
     # ---------------------------------------------------------------------
+
 
 def test_modes() -> None:
 
@@ -269,6 +277,7 @@ def test_modes() -> None:
         "SSB",
     ]
 
+
 # ---------------------------------------------------------------------
 
 
@@ -294,6 +303,7 @@ def test_worked_count() -> None:
     )
 
     assert matrix.worked_count() == 2
+
 
 # ---------------------------------------------------------------------
 
@@ -321,6 +331,7 @@ def test_confirmed_count() -> None:
 
     assert matrix.confirmed_count() == 1
 
+
 # ---------------------------------------------------------------------
 
 
@@ -346,6 +357,7 @@ def test_missing_count() -> None:
     )
 
     assert matrix.missing_count() == 1
+
 
 # ---------------------------------------------------------------------
 
@@ -384,6 +396,7 @@ def test_summary() -> None:
     assert summary.missing == 1
     assert summary.bands == 2
     assert summary.modes == 2
+
 
 # ---------------------------------------------------------------------
 
@@ -460,6 +473,7 @@ def test_is_empty() -> None:
     )
 
     assert not matrix.is_empty()
+
 
 # ---------------------------------------------------------------------
 

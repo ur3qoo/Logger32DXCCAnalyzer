@@ -6,7 +6,6 @@ Unit tests for MatrixSummary.
 
 from models.matrix_summary import MatrixSummary
 
-
 # ---------------------------------------------------------------------
 
 

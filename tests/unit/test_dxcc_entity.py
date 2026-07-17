@@ -228,6 +228,7 @@ def test_clear() -> None:
     assert entity.bands == set()
     assert entity.modes == set()
 
+
 def test_repr() -> None:
 
     entity = DXCCEntity()

@@ -187,7 +187,6 @@ class DXCCEntity:
 
         return {item.band for item in self._band_modes if item.mode == mode}
 
-
     # -------------------------------------------------------------
 
     def increment_qso(self) -> None:

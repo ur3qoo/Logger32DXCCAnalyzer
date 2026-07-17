@@ -12,12 +12,13 @@ License:
 
 from __future__ import annotations
 
+from analysis.award_base import AwardBase
 from analysis.band_statistics import BandStatistics
 from analysis.dxcc_analyzer import DXCCAnalyzer
 from models.challenge_info import ChallengeInfo
 
 
-class ChallengeAnalyzer:
+class ChallengeAnalyzer(AwardBase):
     """
     Analyze ARRL DXCC Challenge progress.
 
@@ -33,15 +34,11 @@ class ChallengeAnalyzer:
         analyzer: DXCCAnalyzer,
     ) -> None:
 
-        self._dxcc = analyzer
-        self._bands = BandStatistics(analyzer)
+        super().__init__(analyzer)
 
-    # ------------------------------------------------------------------
-
-    @property
-    def dxcc(self) -> DXCCAnalyzer:
-
-        return self._dxcc
+        self._bands = BandStatistics(
+            analyzer,
+        )
 
     # ------------------------------------------------------------------
 

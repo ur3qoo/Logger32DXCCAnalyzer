@@ -4,6 +4,11 @@ tests/unit/test_band_mode.py
 Unit tests for BandMode.
 """
 
+from dataclasses import FrozenInstanceError
+from typing import Any, cast
+
+import pytest
+
 from models.band_mode import BandMode
 
 # ---------------------------------------------------------------------
@@ -136,12 +141,6 @@ def test_key() -> None:
 
 
 # ---------------------------------------------------------------------
-
-
-from dataclasses import FrozenInstanceError
-from typing import Any, cast
-
-import pytest
 
 
 def test_frozen() -> None:

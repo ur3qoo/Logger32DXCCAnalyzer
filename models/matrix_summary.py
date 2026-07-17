@@ -32,7 +32,7 @@ class MatrixSummary:
     modes: int = 0
 
     cells: int = 0
-    
+
     # ------------------------------------------------------------------
 
     @property
@@ -44,8 +44,4 @@ class MatrixSummary:
         if self.worked == 0:
             return 0.0
 
-        return (
-            self.confirmed
-            / self.worked
-            * 100.0
-        )
+        return self.confirmed / self.worked * 100.0
